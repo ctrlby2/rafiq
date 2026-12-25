@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rafiq"
+version = "0.9.3"
+description = "Arabic-first voice assistant that sees the screen and controls a Windows PC, built on Freefall"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+dependencies = [
+  # Gemini Live transport, SendInput, input hooks, screen capture and safety gate (MIT).
+  "freefall @ https://github.com/walidboulanouar/freefall/archive/refs/tags/v0.3.0.zip",
+  "sounddevice>=0.5",
+  "numpy>=1.26",
+  "faster-whisper>=1.1",
+  "keyring>=25",
+  "pystray>=0.19",
+  "comtypes>=1.4",
+  "httpx>=0.27",
+  "pillow>=10",
+  "opencv-python-headless>=4.9",
+]
+
+[tool.setuptools]
+packages = ["rafiq"]
+
+[tool.setuptools.package-data]
+rafiq = ["*.png", "*.md"]
